@@ -1,0 +1,71 @@
+IRIS — TECNOLOGIAS E COMO SAO USADAS
+Resumo pronto para compartilhar pelo WhatsApp
+
+*VISÃO GERAL*
+O Iris é uma aplicação web em português para acompanhamento do ciclo menstrual, com uma área discreta de apoio e orientação. O projeto é um protótipo acadêmico.
+
+*LINGUAGENS E INTERFACE*
+• Python 3.12 — linguagem principal do servidor, regras do ciclo, autenticação, segurança e acesso ao banco de dados.
+• HTML5 — estrutura das páginas públicas, calendário, formulários, painel administrativo e área de apoio.
+• Jinja2 — templates integrados ao Flask para montar páginas dinâmicas com dados do usuário.
+• CSS3 — identidade visual, componentes e adaptação do layout para telas menores.
+• JavaScript — interações no navegador, como calendário, chat demonstrativo, saída rápida, PIN, localização no aparelho e alerta de demonstração.
+
+*SERVIDOR E BIBLIOTECAS PYTHON*
+• Flask — framework web responsável por rotas, páginas e inicialização da aplicação.
+• Flask-Login — gerenciamento de login, sessão e usuário autenticado.
+• Flask-SQLAlchemy e SQLAlchemy — modelos e operações com os dados da aplicação.
+• Flask-Migrate e Alembic — controle e aplicação de migrações do banco de dados.
+• Flask-WTF e WTForms — formulários, validação e proteção CSRF.
+• Flask-Limiter — limitação de tentativas e requisições para reduzir abusos.
+• Werkzeug — utilitários web e geração/verificação de hash de senhas.
+• PyOTP — códigos temporários TOTP usados na autenticação de dois fatores do painel administrativo.
+• Bleach — limpeza de HTML permitido em conteúdo editorial.
+• psycopg — conector para PostgreSQL quando esse banco é escolhido.
+• Bibliotecas padrão do Python — datas e fuso horário, JSON, CSV, segurança, expressões regulares e outras funções internas.
+
+*BANCO DE DADOS E ARMAZENAMENTO*
+• SQLite — banco padrão no Docker Compose, armazenado em volume persistente.
+• PostgreSQL 16 — opção para execução com o perfil "postgres" do Docker Compose.
+• SQLAlchemy — permite que a aplicação use os modelos com os bancos configurados.
+• Os dados de ciclo ficam associados à conta. A localização da usuária não é enviada nem armazenada pelo fluxo de busca de locais.
+
+*NAVEGADOR E RECURSOS DO DISPOSITIVO*
+• Geolocation API — solicita permissão do navegador para calcular distâncias ou mostrar coordenadas somente na tela. A localização não é enviada pelo protótipo.
+• File input do HTML — permite selecionar imagens, áudios e vídeos no alerta demonstrativo; os arquivos não são enviados nem salvos.
+• HTML Dialog — apresenta a confirmação e o cancelamento do alerta de demonstração.
+• DOM e eventos JavaScript — controlam interações, incluindo três toques rápidos na logo e o toque longo para abrir a área de apoio.
+• Web App Manifest — fornece metadados para adicionar o site à tela inicial de dispositivos compatíveis.
+• Google Fonts — carrega a fonte Plus Jakarta Sans pela internet.
+
+*SEGURANÇA E PRIVACIDADE*
+• CSRF — formulários protegidos por Flask-WTF.
+• Senhas — armazenadas com hash por meio do Werkzeug; PIN também é protegido.
+• TOTP — segundo fator para contas administrativas.
+• Limite de tentativas — proteção de login com Flask-Limiter e bloqueio temporário de conta.
+• Proxy confiável — middleware próprio interpreta cabeçalhos de proxy apenas para IPs configurados como confiáveis.
+• Cabeçalhos de segurança e redação de logs — configurados no servidor; caminhos sensíveis da área de apoio são ocultados dos logs de acesso.
+• Conteúdo HTML — sanitizado com Bleach antes de ser exibido.
+• O alerta é apenas ilustrativo: não envia mensagens, localização, provas ou pedidos reais à polícia ou à Patrulha Maria da Penha.
+• O chat é automático e local à página: não conecta usuárias nem profissionais e não salva as mensagens.
+
+*EXECUÇÃO E PUBLICAÇÃO*
+• Docker — empacota a aplicação usando a imagem Python 3.12 slim.
+• Docker Compose — inicia o serviço web e oferece PostgreSQL como perfil opcional; usa volumes para persistir dados.
+• Gunicorn — servidor WSGI que atende a aplicação em produção/contêiner.
+• WSGI — interface de integração entre a aplicação Flask e o Gunicorn, inicializada por wsgi.py.
+• Flask CLI — aplica migrações e carrega dados de demonstração na inicialização do contêiner.
+
+*TESTES*
+• pytest — executa testes automatizados de fluxos, autenticação, recursos de apoio, painel administrativo e limites relacionados a proxy.
+
+*FUNCIONALIDADES PRINCIPAIS*
+• Acompanhamento do ciclo, calendário, sintomas, lembretes e artigos.
+• Cadastro, login, recuperação de senha, PIN e opções de privacidade da conta.
+• Área discreta de apoio, recursos informativos e conteúdo sobre violência doméstica.
+• Chat educativo automático, sem conversa entre usuárias.
+• Alerta de demonstração com cancelamento e seleção local de arquivos, sem envio real.
+• Painel de administração com autenticação de dois fatores e gestão de conteúdo.
+
+*IMPORTANTE*
+O Iris é um protótipo acadêmico, não um canal oficial de emergência. O alerta demonstrativo não chama a polícia nem contata a Patrulha Maria da Penha. Em risco imediato no Brasil, ligue 190; para orientação e acolhimento, ligue 180.

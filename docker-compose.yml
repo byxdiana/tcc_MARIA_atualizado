@@ -1,0 +1,29 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      FLASK_ENV: production
+      SECRET_KEY: ${SECRET_KEY:-troque-esta-chave-com-24-ou-mais}
+      DATABASE_URL: sqlite:////data/iris.db
+      SESSION_COOKIE_SECURE: "0"
+      RATELIMIT_STORAGE_URI: ${RATELIMIT_STORAGE_URI:-memory://}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-127.0.0.1,::1}
+      SHOW_RESET_LINK: "0"
+    volumes:
+      - iris-data:/data
+
+  db:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: iris
+      POSTGRES_PASSWORD: iris
+      POSTGRES_DB: iris
+    volumes:
+      - iris-pg:/var/lib/postgresql/data
+
+volumes:
+  iris-data:
+  iris-pg:
