@@ -1,0 +1,11 @@
+{% extends "support/base.html" %}
+{% block title %}{{ lesson.title }} · Iris{% endblock %}
+{% block support_intro %}
+<p class="kicker">{{ lesson.category }}</p>
+<h1>{{ lesson.title }}</h1>
+{% endblock %}
+{% block support %}
+<article class="panel reading-panel">
+  <div class="prose">{{ lesson.body_html|safe }}</div>
+</article>
+{% endblock %}

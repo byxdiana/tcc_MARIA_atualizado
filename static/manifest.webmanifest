@@ -1,0 +1,19 @@
+{
+  "name": "Iris",
+  "short_name": "Iris",
+  "description": "Acompanhamento do ciclo menstrual e área discreta de orientação.",
+  "start_url": "/inicio",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FBF7FC",
+  "theme_color": "#B070C4",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/static/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

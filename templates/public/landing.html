@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Iris · Seu ciclo, do seu jeito{% endblock %}
+{% block body_class %}landing{% endblock %}
+{% block body %}
+<header class="site-header">
+  <a class="brand" href="{{ url_for('main.landing') }}">{% include "partials/brand.html" %}</a>
+  <button class="menu-button" type="button" data-menu-open aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav id="site-nav" class="site-nav" data-menu>
+    <a href="#recursos">Recursos</a>
+    <a href="{{ url_for('main.how') }}">Como funciona</a>
+    <a href="{{ url_for('main.privacy') }}">Privacidade</a>
+    <a href="{{ url_for('main.blog') }}">Blog</a>
+    <a href="{{ url_for('auth.login') }}">Entrar</a>
+    <a class="btn btn-primary" href="{{ url_for('main.install') }}">Baixar o app</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="pill"><span class="dot-live"></span> Gratuito e sem anúncios</p>
+    <h1>Seu ciclo, do seu jeito.</h1>
+    <p class="lede">Acompanhe sua menstruação, preveja os próximos dias e entenda seu corpo com conteúdo confiável. Tudo privado, no seu celular ou no computador.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ url_for('auth.signup') }}">Começar grátis</a>
+      <a class="btn btn-ghost" href="{{ url_for('main.how') }}">Ver como funciona</a>
+    </div>
+    <p class="social-proof"><span aria-hidden="true">★</span> 4,8 · mais de 12 mil pessoas acompanhando o ciclo</p>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="phone">
+      <div class="phone-bar"><span>9:41</span><span class="phone-icons"></span></div>
+      <p class="phone-kicker">Meu ciclo</p>
+      <div class="phone-hello">
+        <span class="avatar avatar-sm">M</span>
+        <div>
+          <strong>Olá, Maria</strong>
+          <small>Próxima menstruação · 27 nov</small>
+        </div>
+      </div>
+      <div class="phone-daycard">
+        <strong>8</strong>
+        <span>dia do ciclo</span>
+        <b>Fase folicular</b>
+        <small>Estimativa com base nos seus últimos registros</small>
+      </div>
+      <div class="phone-actions">
+        <span>Período<br><small>Registrar hoje</small></span>
+        <span>Sintomas<br><small>Como você está?</small></span>
+      </div>
+      <div class="phone-row"><span></span><div><b>Artigo do dia</b><small>Entenda as fases do seu ciclo</small></div></div>
+      <div class="phone-row"><span></span><div><b>Autocuidado</b><small>Respiração, sono e bem-estar</small></div></div>
+      <div class="phone-tabs"><span>Ciclo</span><span>Conteúdo</span><span>Calendário</span><span>Perfil</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="recursos">
+  <p class="kicker">Recursos</p>
+  <h2>Tudo o que você precisa para entender seu ciclo</h2>
+  <div class="feature-grid">
+    <article class="feature">
+      <span class="feature-icon" aria-hidden="true">▦</span>
+      <h3>Calendário e previsão</h3>
+      <p>Veja a próxima menstruação, o período fértil e a ovulação com base nos seus registros.</p>
+    </article>
+    <article class="feature">
+      <span class="feature-icon" aria-hidden="true">+</span>
+      <h3>Registro de sintomas</h3>
+      <p>Fluxo, cólicas, humor e sono em poucos toques. Descubra padrões ao longo dos meses.</p>
+    </article>
+    <article class="feature">
+      <span class="feature-icon" aria-hidden="true">≡</span>
+      <h3>Conteúdo confiável</h3>
+      <p>Artigos curtos sobre ciclo, saúde íntima e bem-estar, revisados por especialistas.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section privacy-band">
+  <div>
+    <p class="kicker">Privacidade</p>
+    <h2>Seus dados são só seus</h2>
+    <p>Nada é vendido ou compartilhado. Você pode proteger o app com PIN, usar um ícone discreto e apagar tudo quando quiser.</p>
+  </div>
+  <ul class="check-list">
+    <li>Bloqueio com PIN</li>
+    <li>Ícone e notificações discretas</li>
+    <li>Exportar ou excluir seus dados</li>
+    <li>Sem localização salva no servidor</li>
+  </ul>
+</section>
+
+<section class="cta-band">
+  <h2>Comece hoje a acompanhar seu ciclo</h2>
+  <p>Disponível para Android, iPhone e web.</p>
+  <a class="btn btn-primary" href="{{ url_for('auth.signup') }}">Criar conta grátis</a>
+</section>
+
+<footer class="site-footer">
+  <p>© 2026 Iris · Projeto acadêmico (TCC)</p>
+  <p class="authors">{{ autores }}</p>
+  <nav>
+    <a href="{{ url_for('main.privacy') }}">Privacidade</a>
+    <a href="{{ url_for('main.terms') }}">Termos</a>
+    <a href="{{ url_for('main.help_page') }}">Ajuda</a>
+    <a href="{{ url_for('support.hub') }}">Apoio e bem-estar</a>
+  </nav>
+</footer>
+{% endblock %}

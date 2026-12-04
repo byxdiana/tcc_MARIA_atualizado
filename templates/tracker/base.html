@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block body_class %}app-body{% endblock %}
+{% block body %}
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('tracker.home') }}" data-longpress="{{ url_for('support.hub') }}" data-emergency-trigger>{% include "partials/brand.html" %}</a>
+    <nav class="side-nav" aria-label="Aplicativo">
+      <a class="{% if request.endpoint == 'tracker.home' %}is-active{% endif %}" href="{{ url_for('tracker.home') }}"><i></i> Início</a>
+      <a class="{% if request.endpoint == 'tracker.calendar' %}is-active{% endif %}" href="{{ url_for('tracker.calendar') }}"><i></i> Calendário</a>
+      <a class="{% if request.endpoint == 'tracker.log' %}is-active{% endif %}" href="{{ url_for('tracker.log') }}"><i></i> Registrar</a>
+      <a class="{% if request.endpoint in ('tracker.articles', 'tracker.article') %}is-active{% endif %}" href="{{ url_for('tracker.articles') }}"><i></i> Conteúdo</a>
+      <a class="discreet {% if request.endpoint and request.endpoint.startswith('support.') %}is-active{% endif %}" href="{{ url_for('support.hub') }}"><i></i> Bem-estar</a>
+      <a class="{% if request.endpoint in ('tracker.profile', 'tracker.profile_edit', 'tracker.settings') %}is-active{% endif %}" href="{{ url_for('tracker.profile') }}"><i></i> Perfil</a>
+    </nav>
+    <a class="user-chip" href="{{ url_for('tracker.profile') }}">
+      <span class="avatar">{{ current_user.initial }}</span>
+      <span>
+        <strong>{{ current_user.name }}</strong>
+        <small>{{ cycle_label or "Seu ciclo" }}</small>
+      </span>
+    </a>
+  </aside>
+  <div class="workspace">
+    <header class="app-top">
+      <a class="brand" href="{{ url_for('tracker.home') }}" data-longpress="{{ url_for('support.hub') }}" data-emergency-trigger>{% include "partials/brand.html" %}</a>
+      <nav class="app-links" aria-label="Seções">
+        <a class="{% if request.endpoint == 'tracker.home' %}is-active{% endif %}" href="{{ url_for('tracker.home') }}">Início</a>
+        <a class="{% if request.endpoint == 'tracker.calendar' %}is-active{% endif %}" href="{{ url_for('tracker.calendar') }}">Calendário</a>
+        <a class="{% if request.endpoint in ('tracker.articles', 'tracker.article') %}is-active{% endif %}" href="{{ url_for('tracker.articles') }}">Conteúdo</a>
+        <a class="{% if request.endpoint == 'tracker.profile' %}is-active{% endif %}" href="{{ url_for('tracker.profile') }}">Perfil</a>
+      </nav>
+      <a class="btn btn-primary" href="{{ url_for('tracker.log') }}">+ Registrar</a>
+    </header>
+    {% include "partials/flashes.html" %}
+    <main class="app-main">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+<nav class="bottom-nav" aria-label="Aplicativo">
+  <a href="{{ url_for('tracker.home') }}">Ciclo</a>
+  <a href="{{ url_for('tracker.articles') }}">Conteúdo</a>
+  <a href="{{ url_for('tracker.calendar') }}">Calendário</a>
+  <a href="{{ url_for('tracker.profile') }}">Perfil</a>
+</nav>
+<dialog class="emergency-dialog" data-emergency-dialog aria-labelledby="emergency-title">
+  <div class="warn-mark" aria-hidden="true">!</div>
+  <h2 id="emergency-title">Pedido de ajuda · demonstração</h2>
+  <p>Este protótipo não envia alertas, arquivos ou localização. Nenhum contato real está configurado.</p>
+  <p class="emergency-recipient"><strong>Destinatário de exemplo:</strong> Patrulha Maria da Penha</p>
+  <div class="emergency-actions">
+    <button class="btn btn-ghost" type="button" data-emergency-location>Mostrar minha localização</button>
+    <p class="tiny muted" data-emergency-location-result aria-live="polite"></p>
+  </div>
+  <label class="form">Selecionar imagem, áudio ou vídeo (exemplo)
+    <input type="file" accept="image/*,audio/*,video/*" multiple data-emergency-files>
+  </label>
+  <p class="tiny muted" data-emergency-files-result aria-live="polite">Os arquivos escolhidos ficam apenas nesta tela e não são enviados.</p>
+  <p class="emergency-status" data-emergency-status role="status" hidden></p>
+  <div class="dialog-actions">
+    <form method="dialog"><button class="btn btn-ghost" type="submit" data-emergency-cancel>Cancelar</button></form>
+    <button class="btn btn-primary" type="button" data-emergency-confirm>Simular alerta</button>
+  </div>
+  <p class="tiny muted">Em perigo imediato, ligue para 190. O 180 oferece orientação e acolhimento.</p>
+</dialog>
+{% endblock %}

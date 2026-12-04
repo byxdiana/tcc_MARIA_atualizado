@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" fill="none">
+  <defs>
+    <linearGradient id="background" x1="30" y1="20" x2="560" y2="290" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9D7F3"/>
+      <stop offset="1" stop-color="#F8DDE9"/>
+    </linearGradient>
+    <linearGradient id="pages" x1="180" y1="120" x2="430" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDFE"/>
+      <stop offset="1" stop-color="#FFF2F7"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="300" fill="url(#background)"/>
+  <circle cx="488" cy="68" r="52" fill="#FFF8FC" fill-opacity=".72"/>
+  <circle cx="91" cy="224" r="72" fill="#D9C1EA" fill-opacity=".58"/>
+  <path d="M139 211c32-39 76-55 130-47l31 7v112l-35-9c-45-11-88-2-126 26V211Z" fill="url(#pages)"/>
+  <path d="M461 211c-32-39-76-55-130-47l-31 7v112l35-9c45-11 88-2 126 26V211Z" fill="url(#pages)"/>
+  <path d="M170 214c26-20 58-26 94-18M170 235c26-16 57-21 94-13M430 214c-26-20-58-26-94-18M430 235c-26-16-57-21-94-13" stroke="#C9A6D8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M299 174v112" stroke="#B070C4" stroke-width="5" stroke-linecap="round"/>
+  <g transform="translate(300 84)">
+    <ellipse cy="-19" rx="9" ry="15" fill="#B070C4"/>
+    <ellipse cy="-19" rx="9" ry="15" transform="rotate(60)" fill="#D38AAF"/>
+    <ellipse cy="-19" rx="9" ry="15" transform="rotate(120)" fill="#E9AFC9"/>
+    <ellipse cy="-19" rx="9" ry="15" transform="rotate(180)" fill="#B070C4"/>
+    <ellipse cy="-19" rx="9" ry="15" transform="rotate(240)" fill="#D38AAF"/>
+    <ellipse cy="-19" rx="9" ry="15" transform="rotate(300)" fill="#E9AFC9"/>
+    <circle r="7" fill="#FFF6D8"/>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+{% extends "support/base.html" %}
+{% block title %}Apoio e orientação · Iris{% endblock %}
+{% block support_intro %}
+<h1>Apoio e orientação</h1>
+<p>Tudo aqui é privado. Use "Sair rápido" ou a tecla Esc a qualquer momento.</p>
+{% endblock %}
+{% block support %}
+<div class="support-grid">
+  <a class="support-card" href="{{ url_for('support.chat') }}"><span class="feature-icon">✉</span><strong>Conversar com apoio</strong><small>Orientações automáticas; sem pessoa conectada</small></a>
+  <a class="support-card" href="{{ url_for('support.places') }}"><span class="feature-icon">⌖</span><strong>Locais próximos</strong><small>Serviços perto de você</small></a>
+  <a class="support-card" href="{{ url_for('support.measures') }}"><span class="feature-icon">§</span><strong>Medidas protetivas</strong><small>Entenda seus direitos</small></a>
+  <a class="support-card" href="{{ url_for('support.education') }}"><span class="feature-icon">≡</span><strong>Educação</strong><small>Tipos de violência e sinais de alerta</small></a>
+  <a class="support-card" href="{{ url_for('support.call') }}"><span class="feature-icon">☎</span><strong>Ligar para 180</strong><small>Central de Atendimento à Mulher · 24h</small></a>
+  <a class="support-card" href="{{ url_for('support.documents') }}"><span class="feature-icon">▤</span><strong>Documentos</strong><small>Guarde provas com segurança</small></a>
+</div>
+<p class="hint-banner">Dica: no computador, use uma janela anônima. "Sair rápido" abre a tela inicial do ciclo e troca esta página no histórico do app.</p>
+<p class="form-links"><a href="{{ url_for('support.quick_help') }}">Ajuda rápida</a></p>
+{% endblock %}

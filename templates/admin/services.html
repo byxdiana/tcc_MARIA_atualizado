@@ -1,0 +1,25 @@
+{% extends "admin/base.html" %}
+{% block page_title %}Serviços e locais{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div><h1>Serviços e locais</h1><p>Acolhimento, delegacias, defensorias e outros pontos da rede.</p></div>
+  <a class="btn btn-primary" href="{{ url_for('admin.service_form') }}">+ Novo serviço</a>
+</header>
+<div class="table-wrap">
+  <table class="data-table">
+    <thead><tr><th>Nome</th><th>Tipo</th><th>Cidade</th><th>Telefone</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for item in items %}
+        <tr>
+          <td>{{ item.name }}</td>
+          <td>{{ item.kind }}</td>
+          <td>{{ item.city_label }}</td>
+          <td>{{ item.phone }}</td>
+          <td>{{ 'Ativo' if item.active else 'Revisão' }}</td>
+          <td><a href="{{ url_for('admin.service_form', place_id=item.id) }}">Editar</a></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Blog · Iris{% endblock %}
+{% block body_class %}landing subpage{% endblock %}
+{% block body %}
+<header class="site-header">
+  <a class="brand" href="{{ url_for('main.landing') }}">{% include "partials/brand.html" %}</a>
+  <nav class="site-nav"><a href="{{ url_for('auth.login') }}">Entrar</a></nav>
+</header>
+<main class="reading">
+  <p class="kicker">Blog</p>
+  <h1>Conteúdo sobre o ciclo</h1>
+  <div class="stack">
+    {% for article in articles %}
+      <a class="list-card" href="{{ url_for('main.blog_detail', slug=article.slug) }}">
+        <strong>{{ article.title }}</strong>
+        <small>{{ article.category }} · {{ article.read_minutes }} min de leitura</small>
+      </a>
+    {% else %}
+      <p>Nenhum artigo publicado ainda.</p>
+    {% endfor %}
+  </div>
+</main>
+{% endblock %}

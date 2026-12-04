@@ -1,0 +1,35 @@
+{% extends "auth/base.html" %}
+{% block title %}Seu ciclo · Iris{% endblock %}
+{% block card %}
+<p class="step-label">Passo 2 de 2</p>
+<h1>Quando dura seu ciclo?</h1>
+<p class="muted">Se não souber, deixe o padrão. A Iris aprende com seus registros.</p>
+<form method="post" class="form" id="cycle-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="salvar" value="1">
+  <div class="stepper">
+    <div>
+      <span>Duração do ciclo</span>
+      <strong data-cycle>{{ cycle_length }}</strong> dias
+    </div>
+    <div class="stepper-buttons">
+      <button type="button" data-step="cycle_length" data-dir="-1" aria-label="Diminuir ciclo">−</button>
+      <button type="button" data-step="cycle_length" data-dir="1" aria-label="Aumentar ciclo">+</button>
+    </div>
+    <input type="hidden" name="cycle_length" value="{{ cycle_length }}">
+  </div>
+  <div class="stepper">
+    <div>
+      <span>Duração da menstruação</span>
+      <strong data-period>{{ period_length }}</strong> dias
+    </div>
+    <div class="stepper-buttons">
+      <button type="button" data-step="period_length" data-dir="-1" aria-label="Diminuir menstruação">−</button>
+      <button type="button" data-step="period_length" data-dir="1" aria-label="Aumentar menstruação">+</button>
+    </div>
+    <input type="hidden" name="period_length" value="{{ period_length }}">
+  </div>
+  <label class="check-row"><input type="checkbox" name="irregular" value="1"> Ciclo irregular / não sei</label>
+  <button class="btn btn-primary btn-block" type="submit">Começar a usar</button>
+</form>
+{% endblock %}

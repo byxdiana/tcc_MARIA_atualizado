@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body_class %}auth-body{% endblock %}
+{% block body %}
+<main class="auth-screen">
+  <a class="brand" href="{{ url_for('main.landing') }}">{% include "partials/brand.html" %}</a>
+  <section class="auth-card">
+    {% include "partials/flashes.html" %}
+    {% block card %}{% endblock %}
+  </section>
+</main>
+{% endblock %}

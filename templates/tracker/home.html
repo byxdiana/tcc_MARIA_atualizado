@@ -1,0 +1,86 @@
+{% extends "tracker/base.html" %}
+{% block title %}{% if discreet_icon %}Notas{% else %}Início · Iris{% endif %}{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <h1>Olá, {{ current_user.name.split(' ')[0] }}</h1>
+    <p>{{ today_label }}</p>
+  </div>
+  <a class="btn btn-primary desktop-register" href="{{ url_for('tracker.log') }}">+ Registrar</a>
+</header>
+{% if not snap %}
+  <section class="panel">
+    <h2>Vamos montar seu ciclo</h2>
+    <p>Registre a última menstruação para ver a previsão.</p>
+    <a class="btn btn-primary" href="{{ url_for('onboarding.step1') }}">Começar</a>
+  </section>
+{% else %}
+  <div class="home-grid">
+    <section class="cycle-card">
+      <p class="kicker">Seu ciclo</p>
+      <h2>Dia {{ snap.day }}</h2>
+      <p>{{ snap.phase }} · próxima menstruação em {{ snap.days_until }} dias ({{ data_breve(snap.next_date) }})</p>
+      {% if snap.irregular %}<p class="tiny">Seu ciclo está marcado como irregular: a previsão é só uma estimativa.</p>{% endif %}
+      <div class="dots" aria-hidden="true">
+        {% for dot in dots %}
+          <span class="dot dot-{{ dot.kind }} {% if dot.today %}is-today{% endif %}"></span>
+        {% endfor %}
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ url_for('tracker.log') }}">Registrar hoje</a>
+        <a class="btn btn-ghost" href="{{ url_for('tracker.calendar') }}">Ver calendário</a>
+      </div>
+    </section>
+    <section class="panel calendar-card">
+      <div class="calendar-head">
+        <h2>{{ mes_titulo(hoje.year, hoje.month) }}</h2>
+        <a href="{{ url_for('tracker.calendar') }}">Abrir</a>
+      </div>
+      <div class="cal-grid cal-compact">
+        {% for name in dias_cal %}<span class="cal-dow">{{ name }}</span>{% endfor %}
+        {% for week in weeks %}
+          {% for day in week %}
+            {% if day.day == 0 %}
+              <span class="cal-day is-empty"></span>
+            {% else %}
+              <a class="cal-day {% for kind in day.classes %}is-{{ kind }} {% endfor %}{% if day.today %}is-today{% endif %}" href="{{ url_for('tracker.log', data=day.date.isoformat()) }}">{{ day.day }}</a>
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </section>
+    <section class="panel mood-card">
+      <h2>Como você está hoje?</h2>
+      <div class="chips">
+        {% for chip in chips %}
+          <form method="post" action="{{ url_for('tracker.toggle_symptom') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="chip {% if chip in selected %}is-on{% endif %}" type="submit" name="sintoma" value="{{ chip }}">
+              <span class="chip-icon" aria-hidden="true">{% if chip == "Cólica" %}🌸{% elif chip == "Dor de cabeça" %}🌀{% elif chip == "Cansaço" %}😴{% elif chip == "Calma" %}🌿{% elif chip == "Irritada" %}🔥{% endif %}</span>
+              {{ chip }}
+            </button>
+          </form>
+        {% endfor %}
+      </div>
+    </section>
+    <div class="side-stack">
+      {% if article %}
+        <a class="home-feature article-tease" href="{{ url_for('tracker.article', slug=article.slug) }}">
+          <img class="home-feature-image" src="{{ url_for('static', filename='img/article-illustration.svg') }}" alt="" aria-hidden="true" loading="lazy">
+          <span class="home-feature-content">
+            <strong>{{ article.title }}</strong>
+            <small>{{ article.read_minutes }} min de leitura</small>
+          </span>
+        </a>
+      {% endif %}
+      <a class="home-feature article-tease care-card" href="{{ url_for('support.hub') }}">
+        <img class="home-feature-image" src="{{ url_for('static', filename='img/self-care-illustration.svg') }}" alt="" aria-hidden="true" loading="lazy">
+        <span class="home-feature-content">
+          <strong>Autocuidado</strong>
+          <small>Respiração, sono e bem-estar</small>
+        </span>
+      </a>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

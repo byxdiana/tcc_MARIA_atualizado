@@ -1,0 +1,10 @@
+{% extends "tracker/base.html" %}
+{% block title %}{{ article.title }} · Iris{% endblock %}
+{% block content %}
+<article class="panel reading-panel">
+  <p class="kicker">{{ article.category }} · {{ article.read_minutes }} min de leitura</p>
+  <h1>{{ article.title }}</h1>
+  <div class="prose">{{ article.body_html|safe }}</div>
+  <p class="disclaimer">Conteúdo educativo do protótipo. Não substitui orientação de uma profissional de saúde.</p>
+</article>
+{% endblock %}

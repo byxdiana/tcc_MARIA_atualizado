@@ -1,0 +1,52 @@
+{% extends "admin/base.html" %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <h1>Dashboard</h1>
+    <p>Visão geral dos últimos 30 dias</p>
+  </div>
+  <div class="hero-actions">
+    <span class="btn btn-ghost">Últimos 30 dias</span>
+    <a class="btn btn-ghost" href="{{ url_for('admin.report') }}">Exportar relatório</a>
+  </div>
+</header>
+<p class="hint-banner">Somente dados agregados e anonimizados (mínimo de {{ threshold }} usuárias por grupo). Nenhuma informação individual ou de localização é exibida — LGPD.</p>
+<div class="stat-grid">
+  {% for metric in metrics %}
+    <article class="panel stat">
+      <p>{{ metric.label }}</p>
+      <strong>{{ numero_pt(metric.value) }}</strong>
+      <small>{{ metric.delta_label }}</small>
+    </article>
+  {% endfor %}
+</div>
+<div class="dash-grid">
+  <section class="panel">
+    <h2>Uso semanal do app</h2>
+    <p class="muted">Sessões por semana (agregado)</p>
+    {% if show_chart %}
+      <div class="chart" aria-hidden="true">
+        {% for bar in weeks %}
+          <span data-bar="{{ (bar.sessions / max_bar * 100)|round|int }}" {% if loop.last %}class="is-current"{% endif %}></span>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>Gráfico oculto: amostra abaixo de {{ threshold }}.</p>
+    {% endif %}
+  </section>
+  <section class="panel">
+    <h2>Conteúdos mais lidos</h2>
+    <ul class="rank-list">
+      {% for item in top %}
+        <li><span>{{ item.title }}</span><strong>{{ numero_pt(item.reads) }}</strong></li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+<div class="mini-stats">
+  <article class="panel"><h2>Serviços cadastrados</h2><p>{{ places_on }} ativos · {{ places_off }} aguardando revisão</p></article>
+  <article class="panel"><h2>Fontes oficiais</h2><p>{{ sources }} fontes com link</p></article>
+  <article class="panel"><h2>Conteúdos</h2><p>{{ published }} publicados · {{ drafts }} rascunhos</p></article>
+</div>
+{% endblock %}

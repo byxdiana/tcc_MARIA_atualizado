@@ -1,0 +1,16 @@
+{% extends "support/base.html" %}
+{% block title %}Ajuda rápida · Iris{% endblock %}
+{% block support_intro %}
+<h1>Ajuda rápida</h1>
+<p>Mantenha o botão pressionado para confirmar. Um toque rápido não liga nem abre nada.</p>
+{% endblock %}
+{% block support %}
+<section class="panel hold-panel">
+  <button class="hold-button" type="button" data-hold="1600">Mantenha pressionado</button>
+  <p data-hold-label>Segure por um instante</p>
+  <div class="hold-result" data-hold-result hidden>
+    <a class="btn btn-primary" href="tel:180">Ligar 180</a>
+    <a class="btn btn-ghost" href="{{ url_for('tracker.home') }}" data-exit>Voltar ao ciclo</a>
+  </div>
+</section>
+{% endblock %}

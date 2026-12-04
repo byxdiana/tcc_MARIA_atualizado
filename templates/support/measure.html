@@ -1,0 +1,13 @@
+{% extends "support/base.html" %}
+{% block title %}{{ measure.title }} · Iris{% endblock %}
+{% block support_intro %}
+<p class="kicker">{{ measure.law_reference }}</p>
+<h1>{{ measure.title }}</h1>
+<p>{{ measure.summary }}</p>
+{% endblock %}
+{% block support %}
+<article class="panel reading-panel">
+  <div class="prose">{{ measure.body_html|safe }}</div>
+  <p><a class="btn btn-primary" href="{{ measure.source_url }}" target="_blank" rel="noopener noreferrer">Fonte oficial · {{ measure.source_name }}</a></p>
+</article>
+{% endblock %}

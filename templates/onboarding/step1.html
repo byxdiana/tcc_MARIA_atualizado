@@ -1,0 +1,35 @@
+{% extends "auth/base.html" %}
+{% block title %}Vamos começar · Iris{% endblock %}
+{% block card %}
+<p class="step-label">Passo 1 de 2</p>
+<h1>Quando começou sua última menstruação?</h1>
+<p class="muted">Usamos essa data para prever seu ciclo. Você pode mudar depois.</p>
+{% if error %}<p class="field-error">{{ error }}</p>{% endif %}
+<p class="month-label">{{ mes_titulo(year, month) }}</p>
+<div class="mini-cal">
+  {% for name in dias_cal %}<span>{{ name }}</span>{% endfor %}
+  {% for week in weeks %}
+    {% for day in week %}
+      {% if day.day == 0 %}
+        <span></span>
+      {% else %}
+        <form method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="ano" value="{{ year }}">
+          <input type="hidden" name="mes" value="{{ month }}">
+          <button class="mini-day {% if day.today %}is-today{% endif %}" type="submit" name="dia" value="{{ day.day }}">{{ day.day }}</button>
+        </form>
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
+</div>
+<p class="month-nav">
+  <a href="{{ url_for('onboarding.step1', ano=prev_year, mes=prev_month) }}">Mês anterior</a>
+  <a href="{{ url_for('onboarding.step1', ano=next_year, mes=next_month) }}">Próximo mês</a>
+</p>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button class="btn btn-text" type="submit" name="pular" value="1">Não lembro a data</button>
+</form>
+<p class="muted tiny">Continuar escolhendo um dia do calendário.</p>
+{% endblock %}

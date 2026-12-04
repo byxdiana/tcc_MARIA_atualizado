@@ -1,0 +1,57 @@
+{% extends "admin/base.html" %}
+{% block page_title %}{{ 'Editar artigo' if article else 'Novo artigo' }}{% endblock %}
+{% block content %}
+<form method="post" class="editor-layout">
+  {{ form.hidden_tag() }}
+  <header class="page-head">
+    <div>
+      <h1>{{ 'Editar artigo' if article else 'Novo artigo' }}</h1>
+      <p>Artigos{% if article %} · {{ article.title }}{% endif %}</p>
+    </div>
+    <div class="hero-actions">
+      {% if article and article.status == 'published' %}
+        <a class="btn btn-ghost" href="{{ url_for('tracker.article', slug=article.slug) }}">Pré-visualizar</a>
+      {% endif %}
+      <button class="btn btn-ghost" type="submit" name="acao" value="draft">Salvar rascunho</button>
+      <button class="btn btn-primary" type="submit" name="acao" value="publish">Publicar</button>
+    </div>
+  </header>
+  <div class="editor-grid">
+    <section class="panel">
+      <label>Título {{ form.title() }}</label>
+      <div class="toolbar" data-toolbar>
+        <button type="button" data-wrap="<strong>|</strong>"><b>B</b></button>
+        <button type="button" data-wrap="<em>|</em>"><i>I</i></button>
+        <button type="button" data-wrap="<h2>|</h2>">H2</button>
+        <button type="button" data-wrap="<ul><li>|</li></ul>">Lista</button>
+        <button type="button" data-wrap='<a href="https://">|</a>'>Link</button>
+        <button type="button" data-wrap="<blockquote>|</blockquote>">Citação</button>
+      </div>
+      {{ form.body_html(rows="16", id="body-html") }}
+    </section>
+    <aside class="editor-side">
+      <section class="panel">
+        <h2>Publicação</h2>
+        <p class="setting-row"><span>Status</span><span class="badge">{{ article.status if article else 'rascunho' }}</span></p>
+        <label>Agendar publicação {{ form.scheduled_at(placeholder="dd/mm/aaaa hh:mm") }}</label>
+        <button class="btn btn-ghost btn-block" type="submit" name="acao" value="schedule">Agendar</button>
+        <label>Categoria {{ form.category() }}</label>
+        <label>Tags {{ form.tags(placeholder="fases, hormônios") }}</label>
+      </section>
+      <section class="panel">
+        <h2>Capa</h2>
+        <div class="cover cover-lg cover-{{ form.cover_style.data or 'lilac' }}" id="cover-preview"></div>
+        <input type="hidden" name="cover_style" id="cover-style" value="{{ form.cover_style.data or 'lilac' }}">
+        <button class="btn btn-ghost btn-block" type="button" data-cycle-cover>Trocar imagem</button>
+        <label>Texto alternativo obrigatório (acessibilidade) {{ form.cover_alt() }}</label>
+      </section>
+    </aside>
+  </div>
+</form>
+{% if article %}
+<form method="post" action="{{ url_for('admin.article_undo', article_id=article.id) }}" class="undo-form" hidden>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit">Desfazer</button>
+</form>
+{% endif %}
+{% endblock %}

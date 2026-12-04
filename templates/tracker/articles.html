@@ -1,0 +1,21 @@
+{% extends "tracker/base.html" %}
+{% block title %}Conteúdo · Iris{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>Conteúdo</h1><p>Artigos sobre ciclo e saúde íntima.</p></div></header>
+<div class="card-grid">
+  {% for article in articles %}
+    <a class="panel article-tease" href="{{ url_for('tracker.article', slug=article.slug) }}">
+      <span class="cover cover-{{ article.cover_style }}" role="img" aria-label="{{ article.cover_alt or article.title }}"></span>
+      <strong>{{ article.title }}</strong>
+      <small>{{ article.category }} · {{ article.read_minutes }} min</small>
+    </a>
+  {% else %}
+    <p>Nenhum artigo publicado.</p>
+  {% endfor %}
+  <a class="panel article-tease care-card" href="{{ url_for('support.hub') }}">
+    <span class="cover cover-rose" aria-hidden="true"></span>
+    <strong>Autocuidado</strong>
+    <small>Um espaço reservado de bem-estar</small>
+  </a>
+</div>
+{% endblock %}

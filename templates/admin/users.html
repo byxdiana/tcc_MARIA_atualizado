@@ -1,0 +1,67 @@
+{% extends "admin/base.html" %}
+{% block page_title %}Usuários e papéis{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>Usuários e papéis</h1><p>A equipe institucional entra com senha e código. Contas do aplicativo não são listadas.</p></div></header>
+<section class="panel">
+  <h2>Contas do aplicativo</h2>
+  {% if app_hidden %}
+    <p>Grupo com menos de {{ threshold }} pessoas: a lista individual fica oculta (LGPD). E-mails, ciclo e acessos à área de apoio não são exibidos.</p>
+  {% else %}
+    <p>{{ app_count }} contas. Mesmo acima do mínimo, este painel não abre dados de ciclo nem e-mails de usuárias.</p>
+  {% endif %}
+</section>
+<section class="panel">
+  <h2>Equipe</h2>
+  {% if created_secret %}
+    <p class="dev-note">Segredo TOTP novo, mostrado uma vez: <code>{{ created_secret }}</code></p>
+  {% endif %}
+  {% if session.get('fresh_totp') %}
+    <p class="dev-note">Segredo redefinido: <code>{{ session.get('fresh_totp').secret }}</code></p>
+  {% endif %}
+  <table class="data-table">
+    <thead><tr><th>Nome</th><th>E-mail</th><th>Papel</th><th>Ativa</th><th></th></tr></thead>
+    <tbody>
+      {% for person in staff %}
+        <tr>
+          <td>{{ person.name }}</td>
+          <td>{{ person.email }}</td>
+          <td>
+            <form method="post" action="{{ url_for('admin.user_role', user_id=person.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <select name="role" aria-label="Papel de {{ person.name }}">
+                <option value="admin" {% if person.role == 'admin' %}selected{% endif %}>Administradora</option>
+                <option value="editor" {% if person.role == 'editor' %}selected{% endif %}>Editora</option>
+              </select>
+              <button type="submit">Salvar papel</button>
+            </form>
+          </td>
+          <td>{{ 'Sim' if person.is_active else 'Não' }}</td>
+          <td class="actions">
+            <form method="post" action="{{ url_for('admin.user_totp', user_id=person.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit">Novo 2FA</button>
+            </form>
+            {% if person.id != current_user.id %}
+            <form method="post" action="{{ url_for('admin.user_active', user_id=person.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit">{{ 'Desativar' if person.is_active else 'Reativar' }}</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+<section class="panel narrow form">
+  <h2>Nova pessoa da equipe</h2>
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <label>Nome {{ form.name() }}</label>
+    <label>E-mail {{ form.email() }}</label>
+    <label>Papel {{ form.role() }}</label>
+    <label>Senha temporária {{ form.password() }}</label>
+    <button class="btn btn-primary" type="submit">Criar acesso</button>
+  </form>
+</section>
+{% endblock %}

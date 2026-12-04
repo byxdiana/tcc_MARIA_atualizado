@@ -1,0 +1,13 @@
+{% extends "auth/base.html" %}
+{% block title %}Recuperar senha · Iris{% endblock %}
+{% block card %}
+<p class="step-label">Recuperar senha</p>
+<h1>Recuperar senha</h1>
+<p class="muted">Digite o e-mail da sua conta. Vamos deixar um link para criar uma nova senha.</p>
+<form method="post" class="form">
+  {{ form.hidden_tag() }}
+  <label>E-mail {{ form.email(placeholder="seu@email.com") }}</label>
+  <button class="btn btn-primary btn-block" type="submit">Enviar link</button>
+</form>
+<p class="form-links">Lembrou? <a href="{{ url_for('admin.login') if staff else url_for('auth.login') }}">Voltar ao login</a></p>
+{% endblock %}

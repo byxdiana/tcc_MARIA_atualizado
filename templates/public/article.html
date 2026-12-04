@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} · Iris{% endblock %}
+{% block body_class %}landing subpage{% endblock %}
+{% block body %}
+<header class="site-header">
+  <a class="brand" href="{{ url_for('main.landing') }}">{% include "partials/brand.html" %}</a>
+  <nav class="site-nav"><a href="{{ url_for('main.blog') }}">Blog</a></nav>
+</header>
+<main class="reading">
+  <p class="kicker">{{ article.category }}</p>
+  <h1>{{ article.title }}</h1>
+  <div class="prose">{{ article.body_html|safe }}</div>
+  <p class="disclaimer">Conteúdo educativo do protótipo. Não substitui orientação de uma profissional de saúde.</p>
+</main>
+{% endblock %}

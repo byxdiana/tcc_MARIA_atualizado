@@ -1,0 +1,12 @@
+{% extends "tracker/base.html" %}
+{% block body_class %}app-body support-body{% endblock %}
+{% block body_attrs %}data-quick-exit="1" data-exit-url="{{ url_for('support.leave') }}"{% endblock %}
+{% block content %}
+<div class="support-head">
+  <div>
+    {% block support_intro %}{% endblock %}
+  </div>
+  <a class="exit-btn" href="{{ url_for('tracker.home') }}" data-exit>Sair rápido <kbd>Esc</kbd></a>
+</div>
+{% block support %}{% endblock %}
+{% endblock %}

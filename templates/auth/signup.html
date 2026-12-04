@@ -1,0 +1,19 @@
+{% extends "auth/base.html" %}
+{% block title %}Criar conta · Iris{% endblock %}
+{% block card %}
+<p class="kicker">Passo inicial</p>
+<h1>Criar conta grátis</h1>
+<form method="post" class="form">
+  {{ form.hidden_tag() }}
+  <label>{{ form.name.label }} {{ form.name(placeholder="Seu nome") }}</label>
+  {% for error in form.name.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+  <label>{{ form.email.label }} {{ form.email(placeholder="seu@email.com") }}</label>
+  {% for error in form.email.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+  <label>{{ form.password.label }} {{ form.password(placeholder="Mínimo de 8 caracteres") }}</label>
+  {% for error in form.password.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+  <label>{{ form.confirm.label }} {{ form.confirm() }}</label>
+  {% for error in form.confirm.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+  <button class="btn btn-primary btn-block" type="submit">Continuar</button>
+</form>
+<p class="form-links"><a href="{{ url_for('auth.login') }}">Já tenho conta</a></p>
+{% endblock %}

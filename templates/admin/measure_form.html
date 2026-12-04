@@ -1,0 +1,17 @@
+{% extends "admin/base.html" %}
+{% block page_title %}Medida{% endblock %}
+{% block content %}
+<form method="post" class="panel narrow form">
+  {{ form.hidden_tag() }}
+  <h1>{{ 'Editar medida' if item else 'Nova medida' }}</h1>
+  <label>Título {{ form.title() }}</label>
+  <label>Resumo {{ form.summary() }}</label>
+  <label>Referência {{ form.law_reference(placeholder="Lei 11.340/2006") }}</label>
+  <label>Fonte oficial {{ form.source_name(placeholder="Planalto") }}</label>
+  <label>Link da fonte {{ form.source_url(placeholder="https://www.planalto.gov.br/...") }}</label>
+  {% for error in form.source_url.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+  <label>Texto {{ form.body_html(rows="8") }}</label>
+  <label>Status {{ form.status() }}</label>
+  <button class="btn btn-primary" type="submit">Salvar</button>
+</form>
+{% endblock %}

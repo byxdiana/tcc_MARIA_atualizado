@@ -1,0 +1,16 @@
+{% extends "support/base.html" %}
+{% block title %}Educação · Iris{% endblock %}
+{% block support_intro %}
+<h1>Educação</h1>
+<p>Textos curtos sobre violência doméstica, sinais de alerta e direitos.</p>
+{% endblock %}
+{% block support %}
+<div class="stack">
+  {% for lesson in lessons %}
+    <a class="list-card" href="{{ url_for('support.education_detail', slug=lesson.slug) }}">
+      <strong>{{ lesson.title }}</strong>
+      <small>{{ lesson.category }} · {{ lesson.read_minutes }} min de leitura</small>
+    </a>
+  {% endfor %}
+</div>
+{% endblock %}

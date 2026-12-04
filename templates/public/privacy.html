@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Privacidade · Iris{% endblock %}
+{% block body_class %}landing subpage{% endblock %}
+{% block body %}
+<header class="site-header">
+  <a class="brand" href="{{ url_for('main.landing') }}">{% include "partials/brand.html" %}</a>
+  <nav class="site-nav">
+    <a href="{{ url_for('auth.login') }}">Entrar</a>
+  </nav>
+</header>
+<main class="reading">
+  <p class="kicker">Privacidade</p>
+  <h1>Seus dados são só seus</h1>
+  <p class="lede">O Iris trata ciclo, sintomas e conta como informação sensível. Este protótipo acadêmico segue a lógica da LGPD: mínimo necessário, sem venda e com exclusão a qualquer momento.</p>
+  <h2>O que fica na conta</h2>
+  <p>Nome, e-mail, senha com hash, configurações de PIN e os registros de ciclo que você mesma escreve. A senha e o PIN não são guardados em texto puro.</p>
+  <h2>O que não fazemos</h2>
+  <p>Não vendemos dados, não mostramos anúncio e não gravamos a sua localização. Na área de bem-estar, a distância até serviços é calculada só no seu aparelho.</p>
+  <p>O painel da equipe mostra apenas números agregados. Um grupo com menos de 20 pessoas não aparece.</p>
+  <h2>Seus controles</h2>
+  <p>Você pode exportar um arquivo JSON, apagar a conta, ativar um PIN e trocar o nome da aba para um título discreto. Registros de acesso à área de apoio não identificam a usuária.</p>
+  <p>Autoras do TCC: {{ autores }}.</p>
+</main>
+{% endblock %}

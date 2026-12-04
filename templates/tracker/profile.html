@@ -1,0 +1,18 @@
+{% extends "tracker/base.html" %}
+{% block title %}Perfil · Iris{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>Perfil</h1></div></header>
+<section class="panel profile-card">
+  <span class="avatar avatar-lg">{{ current_user.initial }}</span>
+  <div>
+    <h2>{{ current_user.name }}</h2>
+    <p>{{ current_user.email }}</p>
+    {% if snap %}<p>Ciclo dia {{ snap.day }} · {{ snap.phase }}</p>{% endif %}
+  </div>
+</section>
+<div class="stack">
+  <a class="list-card" href="{{ url_for('tracker.profile_edit') }}">Editar perfil</a>
+  <a class="list-card" href="{{ url_for('tracker.settings') }}">Configurações</a>
+  <a class="list-card" href="{{ url_for('tracker.reminders') }}">Lembretes e avisos</a>
+</div>
+{% endblock %}

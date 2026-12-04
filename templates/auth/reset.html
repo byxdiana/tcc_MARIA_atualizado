@@ -1,0 +1,13 @@
+{% extends "auth/base.html" %}
+{% block title %}Nova senha · Iris{% endblock %}
+{% block card %}
+<h1>Criar nova senha</h1>
+<form method="post" class="form">
+  {{ form.hidden_tag() }}
+  <label>{{ form.password.label }} {{ form.password() }}</label>
+  {% for error in form.password.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+  <label>{{ form.confirm.label }} {{ form.confirm() }}</label>
+  {% for error in form.confirm.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+  <button class="btn btn-primary btn-block" type="submit">Salvar senha</button>
+</form>
+{% endblock %}

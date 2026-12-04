@@ -1,0 +1,30 @@
+{% extends "admin/base.html" %}
+{% block page_title %}Medidas e fontes{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div><h1>Medidas e fontes</h1><p>Cada medida precisa de um link oficial em https.</p></div>
+  <a class="btn btn-primary" href="{{ url_for('admin.measure_form') }}">+ Nova medida</a>
+</header>
+<div class="table-wrap">
+  <table class="data-table">
+    <thead><tr><th>Título</th><th>Fonte</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for item in items %}
+        <tr>
+          <td>{{ item.title }}</td>
+          <td>{{ item.source_name }}</td>
+          <td>{{ 'Publicado' if item.status == 'published' else 'Rascunho' }}</td>
+          <td class="actions">
+            <a href="{{ url_for('admin.measure_form', measure_id=item.id) }}">Editar</a>
+            <form method="post" action="{{ url_for('admin.measure_delete', measure_id=item.id) }}" data-confirm="Excluir esta medida?" data-detail="O item sai da área de bem-estar.">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit">Excluir</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<dialog id="confirm-dialog"><form method="dialog"><h2 data-confirm-title></h2><p data-confirm-text></p><div class="dialog-actions"><button value="cancel">Cancelar</button><button class="btn btn-primary" type="button" data-confirm-yes>Excluir</button></div></form></dialog>
+{% endblock %}

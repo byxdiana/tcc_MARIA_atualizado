@@ -1,0 +1,43 @@
+{% extends "tracker/base.html" %}
+{% block title %}Configurações · Iris{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>Configurações</h1></div></header>
+<section class="panel">
+  <p class="kicker">Privacidade</p>
+  <div class="setting-row">
+    <div><strong>Bloqueio com PIN</strong><small>Pede um PIN ao abrir o app.</small></div>
+    {% if current_user.pin_enabled %}
+      <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="acao" value="pin-off"><button class="switch is-on" type="submit" aria-pressed="true">Ligado</button></form>
+    {% else %}
+      <a class="switch" href="{{ url_for('tracker.pin_create') }}">Desligado</a>
+    {% endif %}
+  </div>
+  <form method="post" class="setting-row">
+    <div><strong>Ícone discreto</strong><small>A aba do navegador passa a se chamar Notas.</small></div>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="acao" value="icone">
+    <input type="hidden" name="discreet_icon" value="{{ '0' if current_user.discreet_icon else '1' }}">
+    <button class="switch {% if current_user.discreet_icon %}is-on{% endif %}" type="submit" aria-pressed="{{ 'true' if current_user.discreet_icon else 'false' }}">{{ 'Ligado' if current_user.discreet_icon else 'Desligado' }}</button>
+  </form>
+  <form method="post" class="setting-row">
+    <div><strong>Notificações discretas</strong><small>Os lembretes não citam menstruação nem apoio.</small></div>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="acao" value="avisos">
+    <input type="hidden" name="discreet_notifications" value="{{ '0' if current_user.discreet_notifications else '1' }}">
+    <button class="switch {% if current_user.discreet_notifications %}is-on{% endif %}" type="submit">{{ 'Ligado' if current_user.discreet_notifications else 'Desligado' }}</button>
+  </form>
+</section>
+<section class="panel">
+  <p class="kicker">Seus dados</p>
+  <a class="list-card" href="{{ url_for('tracker.export_data') }}">Exportar meus dados</a>
+  <a class="list-card danger" href="{{ url_for('tracker.delete_account') }}">Excluir conta e dados</a>
+</section>
+<section class="panel">
+  <p class="kicker">Conta</p>
+  <a class="list-card" href="{{ url_for('tracker.reminders') }}">Lembretes e avisos</a>
+  <form method="post" action="{{ url_for('auth.logout') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="list-card as-button" type="submit">Sair da conta</button>
+  </form>
+</section>
+{% endblock %}

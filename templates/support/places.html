@@ -1,0 +1,35 @@
+{% extends "support/base.html" %}
+{% block title %}Locais próximos · Iris{% endblock %}
+{% block support_intro %}
+<h1>Locais próximos</h1>
+<p>A lista mostra horário e contato. A distância só aparece se você permitir a localização, e esse cálculo não sai do aparelho.</p>
+{% endblock %}
+{% block support %}
+<section class="panel permission-card">
+  <h2>Usar localização neste aparelho?</h2>
+  <p>Podemos ordenar os serviços pela distância. A coordenada não é enviada nem salva no servidor.</p>
+  <button class="btn btn-primary" type="button" data-geo>Permitir localização</button>
+  <p class="field-error" data-geo-error hidden></p>
+</section>
+<ul class="place-list" data-place-list>
+  {% for place in places %}
+    <li class="panel place-item" data-lat="{{ place.lat or '' }}" data-lng="{{ place.lng or '' }}">
+      <div>
+        <strong>{{ place.name }}</strong>
+        <small>{{ place.kind }} · {{ place.city_label }}</small>
+        <p>{{ place.address }}</p>
+        {% if place.phone %}<p><a href="tel:{{ place.phone|replace(' ', '')|replace('(', '')|replace(')', '')|replace('-', '') }}">{{ place.phone }}</a></p>{% endif %}
+        <ul class="hours">
+          {% for row in place.hours %}
+            <li><span>{{ row.label }}</span><span>{{ row.hours }}</span></li>
+          {% endfor %}
+        </ul>
+        <p class="muted tiny">{{ place.notes }}</p>
+      </div>
+      <p class="distance" data-distance>Distância após permissão</p>
+    </li>
+  {% else %}
+    <li>Nenhum serviço ativo no momento.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

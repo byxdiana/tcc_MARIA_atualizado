@@ -1,0 +1,13 @@
+{% extends "auth/base.html" %}
+{% block title %}Confira seu e-mail · Iris{% endblock %}
+{% block card %}
+<p class="step-label">Recuperar senha</p>
+<div class="mail-hero" aria-hidden="true">✉</div>
+<h1>Confira seu e-mail</h1>
+<p class="muted">Se existir uma conta, você recebe um link em alguns minutos. Olhe também o spam.</p>
+{% if dev_link %}
+  <p class="dev-note">Protótipo local, sem servidor de e-mail: <a href="{{ dev_link }}">abrir link de redefinição</a>.</p>
+{% endif %}
+<p class="form-links"><a href="{{ url_for('admin.login') if staff else url_for('auth.login') }}">Voltar ao login</a></p>
+<p class="muted" data-countdown="45">Reenviar em <span data-count>0:45</span></p>
+{% endblock %}

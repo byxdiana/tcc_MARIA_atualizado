@@ -1,0 +1,59 @@
+{% extends "admin/base.html" %}
+{% block page_title %}{{ 'Editar serviço' if place else 'Novo serviço' }}{% endblock %}
+{% block content %}
+<form method="post">
+  <header class="page-head">
+    <div>
+      <h1>{{ 'Editar serviço' if place else 'Novo serviço' }}</h1>
+      <p>Serviços e locais{% if place %} · {{ place.name }}{% endif %}</p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-ghost" href="{{ url_for('admin.services') }}">Cancelar</a>
+      <button class="btn btn-primary" type="submit">Salvar serviço</button>
+    </div>
+  </header>
+  {{ form.hidden_tag() }}
+  <div class="editor-grid">
+    <section class="panel form">
+      <h2>Informações do serviço</h2>
+      <label>Nome {{ form.name() }}</label>
+      <div class="split-fields">
+        <label>Tipo {{ form.kind(placeholder="Acolhimento") }}</label>
+        <label>Telefone {{ form.phone() }}</label>
+        <label>CEP {{ form.cep() }}</label>
+        <label>Cidade {{ form.city() }}</label>
+        <label>UF {{ form.state() }}</label>
+      </div>
+      <label>Endereço {{ form.address() }}</label>
+      <h2>Horário de funcionamento</h2>
+      <div class="hours-edit">
+        <label>Segunda a sexta {{ form.hours_week() }}</label>
+        <label>Sábado {{ form.hours_sat() }}</label>
+        <label>Domingo e feriados {{ form.hours_sun() }}</label>
+      </div>
+    </section>
+    <aside class="editor-side">
+      <section class="panel">
+        <h2>Localização no mapa</h2>
+        <div class="fake-map" data-map><span data-pin></span></div>
+        <p class="muted tiny">Arraste o pino para ajustar.</p>
+        <div class="split-fields">
+          <label>Lat {{ form.lat() }}</label>
+          <label>Lng {{ form.lng() }}</label>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Publicação</h2>
+        <label class="check-row">{{ form.active() }} Ativo no app</label>
+        {% if place and place.phone_checked_at %}
+          <p class="muted tiny">Última verificação do telefone: {{ data_curta(place.phone_checked_at) }}{% if place.checker %} por {{ place.checker.short_name }}{% endif %}.</p>
+        {% endif %}
+        <label>Observação {{ form.notes() }}</label>
+        {% if place %}
+          <button class="btn btn-danger btn-block" type="submit" formaction="{{ url_for('admin.service_delete', place_id=place.id) }}" formmethod="post">Excluir serviço</button>
+        {% endif %}
+      </section>
+    </aside>
+  </div>
+</form>
+{% endblock %}

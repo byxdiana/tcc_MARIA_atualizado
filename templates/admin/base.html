@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{% block page_title %}Painel{% endblock %} · Iris{% endblock %}
+{% block body_class %}admin-body{% endblock %}
+{% block body %}
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand brand-admin" href="{{ url_for('admin.dashboard') }}">
+      {% include "partials/logo.svg.html" %}
+      <span class="brand-name">Iris<small>Painel administrativo</small></span>
+    </a>
+    <nav class="side-nav" aria-label="Painel">
+      <a class="{% if request.endpoint == 'admin.dashboard' %}is-active{% endif %}" href="{{ url_for('admin.dashboard') }}"><i></i> Dashboard</a>
+      <a class="{% if request.endpoint and request.endpoint.startswith('admin.article') %}is-active{% endif %}" href="{{ url_for('admin.articles') }}"><i></i> Artigos</a>
+      <a class="{% if request.endpoint and 'education' in request.endpoint %}is-active{% endif %}" href="{{ url_for('admin.education_list') }}"><i></i> Conteúdo educativo</a>
+      <a class="{% if request.endpoint and 'service' in request.endpoint %}is-active{% endif %}" href="{{ url_for('admin.services') }}"><i></i> Serviços e locais</a>
+      <a class="{% if request.endpoint and 'measure' in request.endpoint %}is-active{% endif %}" href="{{ url_for('admin.measures') }}"><i></i> Medidas e fontes</a>
+      {% if current_user.role == 'admin' %}
+      <a class="{% if request.endpoint and request.endpoint.startswith('admin.user') %}is-active{% endif %}" href="{{ url_for('admin.users') }}"><i></i> Usuários e papéis</a>
+      {% endif %}
+      <a class="{% if request.endpoint == 'admin.audit_log' %}is-active{% endif %}" href="{{ url_for('admin.audit_log') }}"><i></i> Auditoria</a>
+      {% if current_user.role == 'admin' %}
+      <a class="{% if request.endpoint == 'admin.settings' %}is-active{% endif %}" href="{{ url_for('admin.settings') }}"><i></i> Configurações</a>
+      {% endif %}
+    </nav>
+    <div class="user-chip">
+      <span class="avatar">{{ current_user.initial }}</span>
+      <span><strong>{{ current_user.name }}</strong><small>{{ current_user.role_label }}</small></span>
+    </div>
+  </aside>
+  <div class="workspace">
+    {% include "partials/flashes.html" %}
+    <main class="app-main">{% block content %}{% endblock %}</main>
+  </div>
+</div>
+{% endblock %}

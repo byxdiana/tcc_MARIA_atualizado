@@ -1,0 +1,31 @@
+{% extends "admin/base.html" %}
+{% block page_title %}Conteúdo educativo{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div><h1>Conteúdo educativo</h1><p>Textos da área de bem-estar. Não aparecem no blog do ciclo.</p></div>
+  <a class="btn btn-primary" href="{{ url_for('admin.education_form') }}">+ Novo texto</a>
+</header>
+<div class="table-wrap">
+  <table class="data-table">
+    <thead><tr><th>Título</th><th>Categoria</th><th>Status</th><th>Leituras</th><th></th></tr></thead>
+    <tbody>
+      {% for item in items %}
+        <tr>
+          <td>{{ item.title }}</td>
+          <td>{{ item.category }}</td>
+          <td>{{ 'Publicado' if item.status == 'published' else 'Rascunho' }}</td>
+          <td>{{ item.read_count }}</td>
+          <td class="actions">
+            <a href="{{ url_for('admin.education_form', item_id=item.id) }}">Editar</a>
+            <form method="post" action="{{ url_for('admin.education_delete', item_id=item.id) }}" data-confirm="Excluir este texto?" data-detail="O texto sai da área de bem-estar.">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit">Excluir</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<dialog id="confirm-dialog"><form method="dialog"><h2 data-confirm-title></h2><p data-confirm-text></p><div class="dialog-actions"><button value="cancel">Cancelar</button><button class="btn btn-primary" type="button" data-confirm-yes>Excluir</button></div></form></dialog>
+{% endblock %}

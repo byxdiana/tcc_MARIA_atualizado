@@ -1,0 +1,19 @@
+{% extends "support/base.html" %}
+{% block title %}Medidas protetivas · Iris{% endblock %}
+{% block support_intro %}
+<h1>Medidas protetivas</h1>
+<p>Direitos e caminhos oficiais. Cada item aponta a fonte no gov.br ou no Planalto.</p>
+{% endblock %}
+{% block support %}
+<div class="stack">
+  {% for measure in measures %}
+    <a class="list-card" href="{{ url_for('support.measure', measure_id=measure.id) }}">
+      <strong>{{ measure.title }}</strong>
+      <small>{{ measure.summary }}</small>
+      <small>Fonte: {{ measure.source_name }}</small>
+    </a>
+  {% else %}
+    <p>Nenhuma medida publicada.</p>
+  {% endfor %}
+</div>
+{% endblock %}

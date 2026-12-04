@@ -1,0 +1,23 @@
+{% extends "auth/base.html" %}
+{% block title %}Bloqueio com PIN · Iris{% endblock %}
+{% block card %}
+<p class="step-label">Bloqueio com PIN</p>
+<h1>Crie um PIN de 4 dígitos</h1>
+<p class="muted">Ele será pedido sempre que você abrir o app.</p>
+{% if error %}<p class="field-error">{{ error }}</p>{% endif %}
+<form method="post" class="pin-form" data-pin-mode="create">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="pin" value="">
+  <input type="hidden" name="confirm" value="">
+  <div class="pin-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <p class="pin-stage" data-pin-stage>Digite os 4 dígitos</p>
+  <div class="pin-pad">
+    {% for n in ['1','2','3','4','5','6','7','8','9'] %}
+      <button type="button" data-digit="{{ n }}">{{ n }}</button>
+    {% endfor %}
+    <span class="pad-spacer"></span>
+    <button type="button" data-digit="0">0</button>
+    <button type="button" data-digit="back" aria-label="Apagar">⌫</button>
+  </div>
+</form>
+{% endblock %}

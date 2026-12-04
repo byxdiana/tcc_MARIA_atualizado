@@ -1,0 +1,26 @@
+{% extends "support/base.html" %}
+{% block title %}Conversar com apoio · Iris{% endblock %}
+{% block support_intro %}
+<h1>Conversar com apoio</h1>
+<p>Este chat é uma demonstração automática, sem outras usuárias conectadas. O que você escrever fica só nesta tela e não é enviado nem salvo no servidor.</p>
+{% endblock %}
+{% block support %}
+<section class="panel" data-local-chat>
+  <div class="chat-log" data-chat-log>
+    <p class="chat-bubble">Se for seguro, você pode organizar aqui o que gostaria de dizer a alguém de confiança ou ao 180. As frases abaixo são informativas e ficam na página.</p>
+  </div>
+  <div class="chips">
+    <button type="button" data-chat-prompt="Quero entender a Lei Maria da Penha">Lei Maria da Penha</button>
+    <button type="button" data-chat-prompt="Como funciona o 180?">Como funciona o 180</button>
+    <button type="button" data-chat-prompt="Preciso de um lugar de acolhimento">Lugares de acolhimento</button>
+    <button type="button" data-chat-prompt="O que é abuso psicológico?">Abuso psicológico</button>
+    <button type="button" data-chat-prompt="O que é violência sexual?">Violência sexual</button>
+    <button type="button" data-chat-prompt="Como guardar provas com segurança?">Guardar provas com segurança</button>
+  </div>
+  <label class="form">Anotação local
+    <textarea data-chat-input rows="3" placeholder="Escreva só se o aparelho estiver com você"></textarea>
+  </label>
+  <button class="btn btn-primary" type="button" data-chat-add>Guardar nesta tela</button>
+  <p class="muted tiny">Para falar com uma pessoa da rede pública, use o <a href="{{ url_for('support.call') }}">180</a>.</p>
+</section>
+{% endblock %}

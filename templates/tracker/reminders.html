@@ -1,0 +1,24 @@
+{% extends "tracker/base.html" %}
+{% block title %}Lembretes · Iris{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>Lembretes e avisos</h1><p>Os avisos ficam neste aparelho, dentro do Iris. Não enviamos push para um serviço externo.</p></div></header>
+<form method="post" class="stack">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% for row in rows %}
+    {% set meta = labels.get(row.kind) %}
+    <section class="panel setting-row">
+      <div>
+        <strong>{{ meta[0] if meta else row.kind }}</strong>
+        <small>{{ meta[1] if meta else '' }}</small>
+        <small>{{ preview(row.kind) }}</small>
+      </div>
+      <label class="switch-label">
+        <input type="checkbox" name="enabled" value="{{ row.id }}" {% if row.enabled %}checked{% endif %}>
+        <span>{{ 'Ligado' if row.enabled else 'Desligado' }}</span>
+      </label>
+      <label>Horário <input type="time" name="hora_{{ row.id }}" value="{{ '%02d:%02d'|format(row.hour, row.minute) }}"></label>
+    </section>
+  {% endfor %}
+  <button class="btn btn-primary" type="submit">Salvar lembretes</button>
+</form>
+{% endblock %}

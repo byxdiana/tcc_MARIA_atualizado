@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}
+{% block page_title %}Conteúdo educativo{% endblock %}
+{% block content %}
+<form method="post" class="panel narrow form">
+  {{ form.hidden_tag() }}
+  <h1>{{ 'Editar texto' if item else 'Novo texto' }}</h1>
+  <label>Título {{ form.title() }}</label>
+  <label>Categoria {{ form.category(placeholder="Direitos") }}</label>
+  <label>Resumo {{ form.summary() }}</label>
+  <label>Texto {{ form.body_html(rows="12") }}</label>
+  <div class="hero-actions">
+    <button class="btn btn-ghost" name="acao" value="draft" type="submit">Salvar rascunho</button>
+    <button class="btn btn-primary" name="acao" value="publish" type="submit">Publicar</button>
+  </div>
+</form>
+{% endblock %}

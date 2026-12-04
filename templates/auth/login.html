@@ -1,0 +1,21 @@
+{% extends "auth/base.html" %}
+{% block title %}Entrar · Iris{% endblock %}
+{% block card %}
+<p class="kicker">Conta</p>
+<h1>Entrar</h1>
+<p class="muted">Use o e-mail da sua conta do ciclo.</p>
+<form method="post" class="form">
+  {{ form.hidden_tag() }}
+  <label>{{ form.email.label }} {{ form.email(placeholder="seu@email.com") }}</label>
+  <label>{{ form.password.label }} {{ form.password(placeholder="Sua senha") }}</label>
+  <button class="btn btn-primary btn-block" type="submit">Entrar</button>
+</form>
+{% if demo_account %}
+<section class="demo-credentials" aria-label="Conta de demonstração">
+  <strong>Acesso de demonstração</strong>
+  <p>E-mail: <code>{{ demo_account.email }}</code></p>
+  <p>Senha: <code>{{ demo_account.password }}</code></p>
+</section>
+{% endif %}
+<p class="form-links"><a href="{{ url_for('auth.forgot') }}">Esqueci minha senha</a> · <a href="{{ url_for('auth.signup') }}">Criar conta</a></p>
+{% endblock %}

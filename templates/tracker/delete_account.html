@@ -1,0 +1,13 @@
+{% extends "tracker/base.html" %}
+{% block title %}Excluir conta · Iris{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>Excluir conta e dados</h1>
+  <p>Isso apaga o perfil, o ciclo, os registros e os lembretes deste protótipo. Não há como desfazer.</p>
+  <form method="post" class="form">
+    {{ form.hidden_tag() }}
+    <label>Digite EXCLUIR para confirmar {{ form.confirm() }}</label>
+    <button class="btn btn-danger" type="submit">Apagar tudo</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "admin/base.html" %}
+{% block page_title %}Auditoria{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>Auditoria</h1><p>Ações da equipe. Sem senha, sem PIN, sem ciclo e sem registro de quem abriu a área de apoio.</p></div></header>
+<div class="table-wrap">
+  <table class="data-table">
+    <thead><tr><th>Quando</th><th>Quem</th><th>Ação</th><th>Resumo</th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          <td>{{ data_curta(row.created_at) }} {{ hora_curta(row.created_at) }}</td>
+          <td>{{ row.actor_label }}</td>
+          <td>{{ row.action }}</td>
+          <td>{{ row.summary }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4">Nenhum evento ainda.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}
+{% block page_title %}Configurações{% endblock %}
+{% block content %}
+<form method="post" class="panel narrow form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h1>Configurações</h1>
+  <label>Nome da instituição <input name="institution_name" value="{{ institution_name }}"></label>
+  <label>Mínimo de pessoas por grupo <input name="min_group" type="number" min="2" value="{{ min_group }}"></label>
+  <label>Timeout de inatividade (minutos) <input name="session_timeout_min" type="number" min="5" max="120" value="{{ session_timeout_min }}"></label>
+  <button class="btn btn-primary" type="submit">Salvar</button>
+</form>
+<form method="post" action="{{ url_for('admin.logout') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button class="btn btn-text" type="submit">Sair do painel</button>
+</form>
+{% endblock %}

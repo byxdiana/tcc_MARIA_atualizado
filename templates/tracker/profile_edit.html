@@ -1,0 +1,18 @@
+{% extends "tracker/base.html" %}
+{% block title %}Editar perfil · Iris{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>Editar perfil</h1>
+  <div class="profile-photo">
+    <span class="avatar avatar-lg">{{ current_user.initial }}</span>
+    <span class="muted">A foto usa a inicial do nome.</span>
+  </div>
+  <form method="post" class="form">
+    {{ form.hidden_tag() }}
+    <label>{{ form.name.label }} {{ form.name() }}</label>
+    <label>{{ form.email.label }} {{ form.email() }}</label>
+    <label>{{ form.birth_date.label }} {{ form.birth_date(placeholder="dd/mm/aaaa") }}</label>
+    <button class="btn btn-primary btn-block" type="submit">Salvar alterações</button>
+  </form>
+</section>
+{% endblock %}

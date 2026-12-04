@@ -1,0 +1,63 @@
+{% extends "tracker/base.html" %}
+{% block title %}Registrar · Iris{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <h1>Registrar</h1>
+    <p>{{ data_amigavel(chosen) }}</p>
+  </div>
+</header>
+<section class="panel">
+  <h2>Menstruação</h2>
+  {% if period %}
+    <p>Em andamento desde {{ data_curta(period.start_date) }}.</p>
+    <form method="post" class="inline-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="acao" value="fim">
+      <label>Terminou em <input type="date" name="fim_data" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}"></label>
+      <button class="btn btn-primary" type="submit">Marcar fim</button>
+    </form>
+  {% else %}
+    <p>Nenhuma menstruação aberta.</p>
+    <form method="post" class="inline-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="acao" value="inicio">
+      <label>Começou em <input type="date" name="inicio_data" value="{{ chosen.isoformat() }}" max="{{ today.isoformat() }}"></label>
+      <button class="btn btn-primary" type="submit">Marcar início</button>
+    </form>
+  {% endif %}
+</section>
+<section class="panel">
+  <h2>Fluxo, humor e sintomas</h2>
+  <form method="post" class="form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="data" value="{{ chosen.isoformat() }}">
+    <input type="hidden" name="acao" value="salvar">
+    <fieldset>
+      <legend>Fluxo</legend>
+      <div class="chips">
+        {% for key, label in flows %}
+          <label class="chip {% if row.flow == key %}is-on{% endif %}"><input type="radio" name="flow" value="{{ key }}" {% if row.flow == key %}checked{% endif %}> {{ label }}</label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Humor</legend>
+      <div class="chips">
+        {% for mood in moods %}
+          <label class="chip {% if row.mood == mood %}is-on{% endif %}"><input type="radio" name="mood" value="{{ mood }}" {% if row.mood == mood %}checked{% endif %}> {{ mood }}</label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Sintomas</legend>
+      <div class="chips">
+        {% for symptom in symptoms %}
+          <label class="chip {% if symptom in row.symptoms %}is-on{% endif %}"><input type="checkbox" name="sintomas" value="{{ symptom }}" {% if symptom in row.symptoms %}checked{% endif %}> {{ symptom }}</label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <button class="btn btn-primary" type="submit">Salvar dia</button>
+  </form>
+</section>
+{% endblock %}
